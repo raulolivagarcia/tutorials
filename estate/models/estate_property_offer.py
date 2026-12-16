@@ -1,6 +1,7 @@
 from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
+from odoo.exceptions import UserError
 
 
 class EstatePropertyOffer(models.Model):
@@ -35,3 +36,18 @@ class EstatePropertyOffer(models.Model):
             start = fields.Date.to_date(offer.create_date) or fields.Date.today()
             deadline = offer.date_deadline or start
             offer.validity = (deadline - start).days
+
+    def action_accept(self):
+        for offer in self:
+            other_offers = offer.property_id.offer_ids - offer
+            if "accepted" in other_offers.mapped("status"):
+                raise UserError("Another offer has already been accepted.")
+            offer.status = "accepted"
+            offer.property_id.buyer_id = offer.partner_id
+            offer.property_id.selling_price = offer.price
+        return True
+
+    def action_refuse(self):
+        for offer in self:
+            offer.status = "refused"
+        return True
