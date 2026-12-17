@@ -44,6 +44,15 @@ class EstatePropertyOffer(models.Model):
             deadline = offer.date_deadline or start
             offer.validity = (deadline - start).days
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            estate = self.env["estate.property"].browse(vals["property_id"])
+            if vals.get("price", 0) < estate.best_price:
+                raise UserError("The offer must be at least %s." % estate.best_price)
+            estate.state = "offer_received"
+        return super().create(vals_list)
+
     def action_accept(self):
         for offer in self:
             other_offers = offer.property_id.offer_ids - offer
