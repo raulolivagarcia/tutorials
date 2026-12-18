@@ -48,6 +48,8 @@ class EstatePropertyOffer(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             estate = self.env["estate.property"].browse(vals["property_id"])
+            if estate.state == "sold":
+                raise UserError("You cannot create an offer for a sold property.")
             if vals.get("price", 0) < estate.best_price:
                 raise UserError("The offer must be at least %s." % estate.best_price)
             estate.state = "offer_received"
