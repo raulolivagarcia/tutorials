@@ -1,7 +1,9 @@
 {
     'name': 'Real Estate',
     'depends': ['base'],
+    'category':'Real Estate/Brokerage' , 
     'data': [
+        'security/security.xml',
         'security/ir.access.csv',
         'data/estate.property.type.csv',
         'views/estate_property_views.xml',
