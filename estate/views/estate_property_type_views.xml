@@ -12,6 +12,7 @@
             <list string="Property Types">
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
+                <field name="offer_count" string="Offers"/>
             </list>
         </field>
     </record>
@@ -36,9 +37,15 @@
                         <page string="Properties" name="properties">
                             <field name="property_ids">
                                 <list>
+                                    <field name="currency_id" column_invisible="True"/>
                                     <field name="name"/>
-                                    <field name="expected_price"/>
-                                    <field name="state"/>
+                                    <field name="expected_price" widget="monetary"/>
+                                    <field name="state" widget="badge"
+                                           decoration-info="state == 'new'"
+                                           decoration-warning="state == 'offer_received'"
+                                           decoration-success="state == 'offer_accepted'"
+                                           decoration-primary="state == 'sold'"
+                                           decoration-danger="state == 'cancelled'"/>
                                 </list>
                             </field>
                         </page>
