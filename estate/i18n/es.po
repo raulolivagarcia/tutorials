@@ -661,3 +661,9 @@ msgstr "p. ej. Chalet con piscina"
 #: model_terms:ir.ui.view,arch_db:estate.estate_property_type_view_form
 msgid "e.g. Residential"
 msgstr "p. ej. Vivienda"
+
+#. module: estate
+#. odoo-python
+#: code:addons/estate/models/estate_property_offer.py:0
+msgid "You cannot delete the accepted offer of a sold property."
+msgstr "No se puede borrar la oferta aceptada de una propiedad vendida."

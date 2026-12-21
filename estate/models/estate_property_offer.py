@@ -56,6 +56,18 @@ class EstatePropertyOffer(models.Model):
             estate.state = "offer_received"
         return super().create(vals_list)
 
+    def unlink(self):
+        for offer in self:
+            estate = offer.property_id
+            if offer.status == "accepted" and estate.state == "sold":
+                raise UserError(_("You cannot delete the accepted offer of a sold property."))
+            if offer.status == "accepted" and estate.state == "offer_accepted":
+                other_offers = estate.offer_ids - self
+                estate.buyer_id = False
+                estate.selling_price = 0
+                estate.state = "offer_received" if other_offers else "new"
+        return super().unlink()
+
     def action_accept(self):
         for offer in self:
             other_offers = offer.property_id.offer_ids - offer
