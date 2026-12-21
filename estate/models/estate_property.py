@@ -24,6 +24,7 @@ class EstateProperty(models.Model):
     living_area = fields.Integer("Living Area (sqm)")
     facades = fields.Integer()
     garage = fields.Boolean()
+    elevator = fields.Boolean()
     garden = fields.Boolean()
     garden_area = fields.Integer("Garden Area (sqm)")
     garden_orientation = fields.Selection(
