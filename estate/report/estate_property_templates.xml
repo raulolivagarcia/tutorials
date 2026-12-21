@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_property_sheet">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="property">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 t-field="property.name"/>
+                        <p class="text-muted" t-field="property.property_type_id"/>
+                        <div t-if="property.image_1920" class="text-center mb-4">
+                            <img t-att-src="image_data_uri(property.image_1920)" style="max-width: 100%; max-height: 350px;"/>
+                        </div>
+                        <h3>Price: <span t-field="property.expected_price" t-options="{'widget': 'monetary', 'display_currency': property.currency_id}"/></h3>
+                        <table class="table table-sm mt-4">
+                            <tbody>
+                                <tr t-if="property.postcode"><td>Postcode</td><td><span t-field="property.postcode"/></td></tr>
+                                <tr><td>Bedrooms</td><td><span t-field="property.bedrooms"/></td></tr>
+                                <tr t-if="property.living_area"><td>Living Area</td><td><span t-field="property.living_area"/> m²</td></tr>
+                                <tr t-if="property.garden"><td>Garden</td><td><span t-field="property.garden_area"/> m²</td></tr>
+                                <tr><td>Garage</td><td><t t-if="property.garage">Yes</t><t t-else="">No</t></td></tr>
+                                <tr><td>Elevator</td><td><t t-if="property.elevator">Yes</t><t t-else="">No</t></td></tr>
+                            </tbody>
+                        </table>
+                        <p t-field="property.description"/>
+                        <p>Contact: <span t-field="property.salesperson_id"/></p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

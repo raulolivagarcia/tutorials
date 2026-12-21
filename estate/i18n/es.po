@@ -81,6 +81,7 @@ msgstr "Disponible desde"
 #. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property__bedrooms
 #: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
+#: model_terms:ir.ui.view,arch_db:estate.report_property_sheet
 msgid "Bedrooms"
 msgstr "Habitaciones"
 
@@ -187,6 +188,7 @@ msgstr "Este"
 
 #. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property__elevator
+#: model_terms:ir.ui.view,arch_db:estate.report_property_sheet
 msgid "Elevator"
 msgstr "Ascensor"
 
@@ -208,12 +210,14 @@ msgstr "Fachadas"
 
 #. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property__garage
+#: model_terms:ir.ui.view,arch_db:estate.report_property_sheet
 msgid "Garage"
 msgstr "Garaje"
 
 #. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property__garden
 #: model_terms:ir.ui.view,arch_db:estate.estate_property_view_form
+#: model_terms:ir.ui.view,arch_db:estate.report_property_sheet
 msgid "Garden"
 msgstr "Jardín"
 
@@ -264,6 +268,7 @@ msgstr "Última actualización el"
 
 #. module: estate
 #: model_terms:ir.ui.view,arch_db:estate.estate_property_view_form
+#: model_terms:ir.ui.view,arch_db:estate.report_property_sheet
 msgid "Living Area"
 msgstr "Superficie habitable"
 
@@ -291,8 +296,9 @@ msgstr "Nueva"
 
 #. module: estate
 #: model:res.groups.privilege,placeholder:estate.groups_privilege_real_estate
+#: model_terms:ir.ui.view,arch_db:estate.report_property_sheet
 msgid "No"
-msgstr ""
+msgstr "No"
 
 #. module: estate
 #: model:ir.model.fields.selection,name:estate.selection__estate_property__garden_orientation__north
@@ -350,6 +356,7 @@ msgstr "Contacto"
 #. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property__postcode
 #: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
+#: model_terms:ir.ui.view,arch_db:estate.report_property_sheet
 msgid "Postcode"
 msgstr "Código postal"
 
@@ -659,3 +666,23 @@ msgstr "p. ej. Chalet con piscina"
 #: model_terms:ir.ui.view,arch_db:estate.estate_property_type_view_form
 msgid "e.g. Residential"
 msgstr "p. ej. Vivienda"
+
+#. module: estate
+#: model_terms:ir.ui.view,arch_db:estate.report_property_sheet
+msgid "Contact:"
+msgstr "Contacto:"
+
+#. module: estate
+#: model_terms:ir.ui.view,arch_db:estate.report_property_sheet
+msgid "Price:"
+msgstr "Precio:"
+
+#. module: estate
+#: model_terms:ir.ui.view,arch_db:estate.report_property_sheet
+msgid "Yes"
+msgstr "Sí"
+
+#. module: estate
+#: model:ir.actions.report,name:estate.action_report_property_sheet
+msgid "Property Sheet"
+msgstr "Ficha de la propiedad"
