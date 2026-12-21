@@ -1,6 +1,6 @@
 from dateutil.relativedelta import relativedelta
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools.float_utils import float_compare, float_is_zero
 
@@ -93,7 +93,7 @@ class EstateProperty(models.Model):
             minimum = record.expected_price * 0.9
             if float_compare(record.selling_price, minimum, precision_digits=2) < 0:
                 raise ValidationError(
-                    "The selling price cannot be lower than 90% of the expected price."
+                    _("The selling price cannot be lower than 90% of the expected price.")
                 )
 
     @api.onchange("garden")
@@ -109,20 +109,20 @@ class EstateProperty(models.Model):
     def _unlink_except_new_or_cancelled(self):
         for record in self:
             if record.state not in ("new", "cancelled"):
-                raise UserError("Only new and cancelled properties can be deleted.")
+                raise UserError(_("Only new and cancelled properties can be deleted."))
 
     def action_sold(self):
         for record in self:
             if record.state == "cancelled":
-                raise UserError("Cancelled properties cannot be sold.")
+                raise UserError(_("Cancelled properties cannot be sold."))
             if "accepted" not in record.offer_ids.mapped("status"):
-                raise UserError("You cannot sell a property with no accepted offer.")
+                raise UserError(_("You cannot sell a property with no accepted offer."))
             record.state = "sold"
         return True
 
     def action_cancel(self):
         for record in self:
             if record.state == "sold":
-                raise UserError("Sold properties cannot be cancelled.")
+                raise UserError(_("Sold properties cannot be cancelled."))
             record.state = "cancelled"
         return True

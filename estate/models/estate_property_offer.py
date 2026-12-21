@@ -1,6 +1,6 @@
 from dateutil.relativedelta import relativedelta
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -50,9 +50,9 @@ class EstatePropertyOffer(models.Model):
         for vals in vals_list:
             estate = self.env["estate.property"].browse(vals["property_id"])
             if estate.state == "sold":
-                raise UserError("You cannot create an offer for a sold property.")
+                raise UserError(_("You cannot create an offer for a sold property."))
             if vals.get("price", 0) < estate.best_price:
-                raise UserError("The offer must be at least %s." % estate.best_price)
+                raise UserError(_("The offer must be at least %s.", estate.best_price))
             estate.state = "offer_received"
         return super().create(vals_list)
 
@@ -60,7 +60,7 @@ class EstatePropertyOffer(models.Model):
         for offer in self:
             other_offers = offer.property_id.offer_ids - offer
             if "accepted" in other_offers.mapped("status"):
-                raise UserError("Another offer has already been accepted.")
+                raise UserError(_("Another offer has already been accepted."))
             offer.status = "accepted"
             offer.property_id.buyer_id = offer.partner_id
             offer.property_id.selling_price = offer.price
