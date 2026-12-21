@@ -3,7 +3,7 @@
     <record id="estate_property_action" model="ir.actions.act_window">
         <field name="name">Properties</field>
         <field name="res_model">estate.property</field>
-        <field name="view_mode">kanban,list,form</field>
+        <field name="view_mode">kanban,list,graph,form</field>
         <field name="context">{'search_default_group_by_state': True}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
@@ -13,6 +13,12 @@
                 Add its price and details, then register the offers you receive.
             </p>
         </field>
+    </record>
+    <record id="estate_property_sales_action" model="ir.actions.act_window">
+        <field name="name">Sales</field>
+        <field name="res_model">estate.property</field>
+        <field name="view_mode">graph,list,form</field>
+        <field name="context">{'search_default_state_sold': True, 'search_default_group_by_salesperson': True}</field>
     </record>
     <record id="estate_property_view_list" model="ir.ui.view">
         <field name="name">estate.property.list</field>
@@ -136,25 +142,25 @@
                 <field name="facades"/>
                 <filter name="available" string="Available" domain="[('state', 'in', ['new', 'offer_received'])]"/>
                 <separator/>
-                <filter name="state_new" string="Nuevo" domain="[('state', '=', 'new')]"/>
-                <filter name="state_offer_received" string="Oferta recibida" domain="[('state', '=', 'offer_received')]"/>
-                <filter name="state_offer_accepted" string="Oferta aceptada" domain="[('state', '=', 'offer_accepted')]"/>
-                <filter name="state_sold" string="Vendido" domain="[('state', '=', 'sold')]"/>
-                <filter name="state_cancelled" string="Cancelado" domain="[('state', '=', 'cancelled')]"/>
+                <filter name="state_new" string="New" domain="[('state', '=', 'new')]"/>
+                <filter name="state_offer_received" string="Offer Received" domain="[('state', '=', 'offer_received')]"/>
+                <filter name="state_offer_accepted" string="Offer Accepted" domain="[('state', '=', 'offer_accepted')]"/>
+                <filter name="state_sold" string="Sold" domain="[('state', '=', 'sold')]"/>
+                <filter name="state_cancelled" string="Cancelled" domain="[('state', '=', 'cancelled')]"/>
                 <separator/>
-                <filter name="garden" string="Con jardín" domain="[('garden', '=', True)]"/>
-                <filter name="garage" string="Con garaje" domain="[('garage', '=', True)]"/>
-                <filter name="with_elevator" string="Con ascensor" domain="[('elevator', '=', True)]"/>
+                <filter name="garden" string="With Garden" domain="[('garden', '=', True)]"/>
+                <filter name="garage" string="With Garage" domain="[('garage', '=', True)]"/>
+                <filter name="with_elevator" string="With Elevator" domain="[('elevator', '=', True)]"/>
                 <separator/>
                 <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
                 <group>
-                    <filter name="group_by_property_type" string="Tipo" context="{'group_by': 'property_type_id'}"/>
-                    <filter name="group_by_state" string="Estado" context="{'group_by': 'state'}"/>
+                    <filter name="group_by_property_type" string="Property Type" context="{'group_by': 'property_type_id'}"/>
+                    <filter name="group_by_state" string="State" context="{'group_by': 'state'}"/>
                     <filter name="group_by_postcode" string="Postcode" context="{'group_by': 'postcode'}"/>
-                    <filter name="group_by_bedrooms" string="Habitaciones" context="{'group_by': 'bedrooms'}"/>
-                    <filter name="group_by_facades" string="Fachadas" context="{'group_by': 'facades'}"/>
-                    <filter name="group_by_salesperson" string="Comercial" context="{'group_by': 'salesperson_id'}"/>
-                    <filter name="group_by_buyer" string="Comprador" context="{'group_by': 'buyer_id'}"/>
+                    <filter name="group_by_bedrooms" string="Bedrooms" context="{'group_by': 'bedrooms'}"/>
+                    <filter name="group_by_facades" string="Facades" context="{'group_by': 'facades'}"/>
+                    <filter name="group_by_salesperson" string="Salesman" context="{'group_by': 'salesperson_id'}"/>
+                    <filter name="group_by_buyer" string="Buyer" context="{'group_by': 'buyer_id'}"/>
                 </group>
             </search>
         </field>
@@ -166,6 +172,9 @@
             <kanban default_group_by="property_type_id" records_draggable="0" sample="1">
                 <field name="currency_id"/>
                 <field name="state"/>
+                <progressbar field="state"
+                             colors='{"new": "info", "offer_received": "warning", "offer_accepted": "success", "sold": "primary", "cancelled": "300"}'
+                             sum_field="expected_price"/>
                 <templates>
                     <t t-name="card">
                         <div class="d-flex justify-content-between align-items-start gap-2">
@@ -178,9 +187,9 @@
                                    decoration-danger="state == 'cancelled'"/>
                         </div>
                         <field name="property_type_id" widget="badge" class="mb-1"/>
-                        <div>Precio esperado: <field name="expected_price" widget="monetary"/></div>
-                        <div t-if="record.state.raw_value == 'offer_received'">Mejor oferta: <field name="best_price" widget="monetary"/></div>
-                        <div t-if="record.state.raw_value == 'offer_accepted' or record.state.raw_value == 'sold'">Precio de venta: <field name="selling_price" widget="monetary"/></div>
+                        <div>Expected Price: <field name="expected_price" widget="monetary"/></div>
+                        <div t-if="record.state.raw_value == 'offer_received'">Best Offer: <field name="best_price" widget="monetary"/></div>
+                        <div t-if="record.state.raw_value == 'offer_accepted' or record.state.raw_value == 'sold'">Selling Price: <field name="selling_price" widget="monetary"/></div>
                         <footer class="pt-1">
                             <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
                             <field name="salesperson_id" widget="many2one_avatar_user" class="ms-auto"/>
@@ -188,6 +197,16 @@
                     </t>
                 </templates>
             </kanban>
+        </field>
+    </record>
+    <record id="estate_property_view_graph" model="ir.ui.view">
+        <field name="name">estate.property.graph</field>
+        <field name="model">estate.property</field>
+        <field name="arch" type="xml">
+            <graph string="Sales" type="bar" sample="1">
+                <field name="salesperson_id"/>
+                <field name="selling_price" type="measure"/>
+            </graph>
         </field>
     </record>
 </odoo>

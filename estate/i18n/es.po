@@ -80,6 +80,7 @@ msgstr "Disponible desde"
 
 #. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property__bedrooms
+#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
 msgid "Bedrooms"
 msgstr "Habitaciones"
 
@@ -89,7 +90,13 @@ msgid "Best Offer"
 msgstr "Mejor oferta"
 
 #. module: estate
+#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_kanban
+msgid "Best Offer:"
+msgstr "Mejor oferta:"
+
+#. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property__buyer_id
+#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
 msgid "Buyer"
 msgstr "Comprador"
 
@@ -99,13 +106,9 @@ msgid "Cancel"
 msgstr "Cancelar"
 
 #. module: estate
-#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
-msgid "Cancelado"
-msgstr ""
-
-#. module: estate
 #: model:ir.model.fields.selection,name:estate.selection__estate_property__state__cancelled
 #: model_terms:ir.ui.view,arch_db:estate.estate_property_view_form
+#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
 msgid "Cancelled"
 msgstr "Cancelada"
 
@@ -121,34 +124,9 @@ msgid "Color"
 msgstr "Color"
 
 #. module: estate
-#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
-msgid "Comercial"
-msgstr ""
-
-#. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property__company_id
 msgid "Company"
 msgstr "Compañía"
-
-#. module: estate
-#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
-msgid "Comprador"
-msgstr ""
-
-#. module: estate
-#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
-msgid "Con ascensor"
-msgstr ""
-
-#. module: estate
-#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
-msgid "Con garaje"
-msgstr ""
-
-#. module: estate
-#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
-msgid "Con jardín"
-msgstr ""
 
 #. module: estate
 #: model_terms:ir.actions.act_window,help:estate.estate_property_action
@@ -213,24 +191,20 @@ msgid "Elevator"
 msgstr "Ascensor"
 
 #. module: estate
-#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
-msgid "Estado"
-msgstr ""
-
-#. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property__expected_price
 msgid "Expected Price"
 msgstr "Precio esperado"
 
 #. module: estate
-#: model:ir.model.fields,field_description:estate.field_estate_property__facades
-msgid "Facades"
-msgstr "Fachadas"
+#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_kanban
+msgid "Expected Price:"
+msgstr "Precio esperado:"
 
 #. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_property__facades
 #: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
-msgid "Fachadas"
-msgstr ""
+msgid "Facades"
+msgstr "Fachadas"
 
 #. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property__garage
@@ -257,11 +231,6 @@ msgstr "Superficie del jardín (m²)"
 #: model:ir.model.fields,field_description:estate.field_estate_property__garden_orientation
 msgid "Garden Orientation"
 msgstr "Orientación del jardín"
-
-#. module: estate
-#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
-msgid "Habitaciones"
-msgstr ""
 
 #. module: estate
 #: model_terms:ir.ui.view,arch_db:estate.estate_property_view_form
@@ -309,11 +278,6 @@ msgid "Manager"
 msgstr "Responsable"
 
 #. module: estate
-#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_kanban
-msgid "Mejor oferta:"
-msgstr ""
-
-#. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property_tag__name
 #: model:ir.model.fields,field_description:estate.field_estate_property_type__name
 msgid "Name"
@@ -321,6 +285,7 @@ msgstr "Nombre"
 
 #. module: estate
 #: model:ir.model.fields.selection,name:estate.selection__estate_property__state__new
+#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
 msgid "New"
 msgstr "Nueva"
 
@@ -335,27 +300,13 @@ msgid "North"
 msgstr "Norte"
 
 #. module: estate
-#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
-msgid "Nuevo"
-msgstr ""
-
-#. module: estate
-#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
-msgid "Oferta aceptada"
-msgstr ""
-
-#. module: estate
-#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
-msgid "Oferta recibida"
-msgstr ""
-
-#. module: estate
 #: model_terms:ir.ui.view,arch_db:estate.estate_property_offer_view_form
 msgid "Offer"
 msgstr "Oferta"
 
 #. module: estate
 #: model:ir.model.fields.selection,name:estate.selection__estate_property__state__offer_accepted
+#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
 msgid "Offer Accepted"
 msgstr "Oferta aceptada"
 
@@ -366,6 +317,7 @@ msgstr "Número de ofertas"
 
 #. module: estate
 #: model:ir.model.fields.selection,name:estate.selection__estate_property__state__offer_received
+#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
 msgid "Offer Received"
 msgstr "Oferta recibida"
 
@@ -400,16 +352,6 @@ msgstr "Contacto"
 #: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
 msgid "Postcode"
 msgstr "Código postal"
-
-#. module: estate
-#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_kanban
-msgid "Precio de venta:"
-msgstr ""
-
-#. module: estate
-#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_kanban
-msgid "Precio esperado:"
-msgstr ""
 
 #. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property_offer__price
@@ -448,6 +390,7 @@ msgstr "Etiquetas"
 #: model:ir.model.fields,field_description:estate.field_estate_property__property_type_id
 #: model:ir.model.fields,field_description:estate.field_estate_property_offer__property_type_id
 #: model_terms:ir.ui.view,arch_db:estate.estate_property_type_view_form
+#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
 msgid "Property Type"
 msgstr "Tipo de propiedad"
 
@@ -502,7 +445,20 @@ msgid "Refused"
 msgstr "Rechazada"
 
 #. module: estate
+#: model:ir.ui.menu,name:estate.estate_reporting_menu
+msgid "Reporting"
+msgstr "Informes"
+
+#. module: estate
+#: model:ir.actions.act_window,name:estate.estate_property_sales_action
+#: model:ir.ui.menu,name:estate.estate_property_sales_menu_action
+#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_graph
+msgid "Sales"
+msgstr "Ventas"
+
+#. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property__salesperson_id
+#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
 msgid "Salesman"
 msgstr "Comercial"
 
@@ -510,6 +466,11 @@ msgstr "Comercial"
 #: model:ir.model.fields,field_description:estate.field_estate_property__selling_price
 msgid "Selling Price"
 msgstr "Precio de venta"
+
+#. module: estate
+#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_kanban
+msgid "Selling Price:"
+msgstr "Precio de venta:"
 
 #. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property_type__sequence
@@ -524,6 +485,7 @@ msgstr "Ajustes"
 #. module: estate
 #: model:ir.model.fields.selection,name:estate.selection__estate_property__state__sold
 #: model_terms:ir.ui.view,arch_db:estate.estate_property_view_form
+#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
 msgid "Sold"
 msgstr "Vendida"
 
@@ -540,6 +502,7 @@ msgstr "Sur"
 
 #. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property__state
+#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
 msgid "State"
 msgstr "Estado"
 
@@ -596,11 +559,6 @@ msgid "The selling price must be positive."
 msgstr "El precio de venta no puede ser negativo."
 
 #. module: estate
-#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
-msgid "Tipo"
-msgstr ""
-
-#. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property__name
 msgid "Title"
 msgstr "Título"
@@ -626,20 +584,36 @@ msgid "Validity (days)"
 msgstr "Validez (días)"
 
 #. module: estate
-#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
-msgid "Vendido"
-msgstr ""
-
-#. module: estate
 #: model:ir.model.fields.selection,name:estate.selection__estate_property__garden_orientation__west
 msgid "West"
 msgstr "Oeste"
+
+#. module: estate
+#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
+msgid "With Elevator"
+msgstr "Con ascensor"
+
+#. module: estate
+#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
+msgid "With Garage"
+msgstr "Con garaje"
+
+#. module: estate
+#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
+msgid "With Garden"
+msgstr "Con jardín"
 
 #. module: estate
 #. odoo-python
 #: code:addons/estate/models/estate_property_offer.py:0
 msgid "You cannot create an offer for a sold property."
 msgstr "No se puede crear una oferta en una propiedad vendida."
+
+#. module: estate
+#. odoo-python
+#: code:addons/estate/models/estate_property_offer.py:0
+msgid "You cannot delete the accepted offer of a sold property."
+msgstr "No se puede borrar la oferta aceptada de una propiedad vendida."
 
 #. module: estate
 #. odoo-python
@@ -661,9 +635,3 @@ msgstr "p. ej. Chalet con piscina"
 #: model_terms:ir.ui.view,arch_db:estate.estate_property_type_view_form
 msgid "e.g. Residential"
 msgstr "p. ej. Vivienda"
-
-#. module: estate
-#. odoo-python
-#: code:addons/estate/models/estate_property_offer.py:0
-msgid "You cannot delete the accepted offer of a sold property."
-msgstr "No se puede borrar la oferta aceptada de una propiedad vendida."
