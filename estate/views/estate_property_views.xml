@@ -36,7 +36,8 @@
                 <field name="date_availability" optional="hide"/>
                 <field name="state" widget="badge"
                        decoration-info="state == 'new'"
-                       decoration-success="state in ('offer_received', 'offer_accepted')"
+                       decoration-warning="state == 'offer_received'"
+                       decoration-success="state == 'offer_accepted'"
                        decoration-muted="state == 'sold'"
                        decoration-danger="state == 'cancelled'"/>
             </list>
@@ -173,7 +174,8 @@
                             <field name="name" class="fw-bold fs-5"/>
                             <field name="state" widget="badge"
                                    decoration-info="state == 'new'"
-                                   decoration-success="state in ('offer_received', 'offer_accepted')"
+                                   decoration-warning="state == 'offer_received'"
+                                   decoration-success="state == 'offer_accepted'"
                                    decoration-muted="state == 'sold'"
                                    decoration-danger="state == 'cancelled'"/>
                         </div>
