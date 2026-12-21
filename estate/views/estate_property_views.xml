@@ -81,6 +81,7 @@
                             <field name="expected_price" widget="monetary"/>
                             <field name="best_price" widget="monetary"/>
                             <field name="selling_price" widget="monetary"/>
+                            <field name="date_sold" invisible="state != 'sold'"/>
                         </group>
                     </group>
                     <notebook>
@@ -154,6 +155,8 @@
                 <filter name="garage" string="With Garage" domain="[('garage', '=', True)]"/>
                 <filter name="with_elevator" string="With Elevator" domain="[('elevator', '=', True)]"/>
                 <separator/>
+                <filter name="date_sold" string="Sale Date" date="date_sold"/>
+                <separator/>
                 <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
                 <group>
                     <filter name="group_by_property_type" string="Property Type" context="{'group_by': 'property_type_id'}"/>
@@ -163,6 +166,7 @@
                     <filter name="group_by_facades" string="Facades" context="{'group_by': 'facades'}"/>
                     <filter name="group_by_salesperson" string="Salesman" context="{'group_by': 'salesperson_id'}"/>
                     <filter name="group_by_buyer" string="Buyer" context="{'group_by': 'buyer_id'}"/>
+                    <filter name="group_by_date_sold" string="Sale Date" context="{'group_by': 'date_sold:month'}"/>
                 </group>
             </search>
         </field>

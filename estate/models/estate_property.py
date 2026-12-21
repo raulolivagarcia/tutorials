@@ -21,6 +21,7 @@ class EstateProperty(models.Model):
     )
     expected_price = fields.Float(required=True, tracking=True)
     selling_price = fields.Float(readonly=True, copy=False, tracking=True)
+    date_sold = fields.Date("Sale Date", readonly=True, copy=False)
     bedrooms = fields.Integer(default=2)
     living_area = fields.Integer("Living Area (sqm)")
     facades = fields.Integer()
@@ -120,6 +121,7 @@ class EstateProperty(models.Model):
             if "accepted" not in record.offer_ids.mapped("status"):
                 raise UserError(_("You cannot sell a property with no accepted offer."))
             record.state = "sold"
+            record.date_sold = fields.Date.context_today(record)
         return True
 
     def action_cancel(self):

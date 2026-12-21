@@ -450,6 +450,12 @@ msgid "Reporting"
 msgstr "Informes"
 
 #. module: estate
+#: model:ir.model.fields,field_description:estate.field_estate_property__date_sold
+#: model_terms:ir.ui.view,arch_db:estate.estate_property_view_search
+msgid "Sale Date"
+msgstr "Fecha de venta"
+
+#. module: estate
 #: model:ir.actions.act_window,name:estate.estate_property_sales_action
 #: model:ir.ui.menu,name:estate.estate_property_sales_menu_action
 #: model_terms:ir.ui.view,arch_db:estate.estate_property_view_graph
