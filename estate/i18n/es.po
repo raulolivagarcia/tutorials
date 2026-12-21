@@ -606,6 +606,24 @@ msgstr "Con jardín"
 #. module: estate
 #. odoo-python
 #: code:addons/estate/models/estate_property_offer.py:0
+msgid "Create the offer from the property it belongs to."
+msgstr "Crea la oferta desde la ficha de su propiedad."
+
+#. module: estate
+#. odoo-python
+#: code:addons/estate/models/estate_property_offer.py:0
+msgid "This property already has an accepted offer."
+msgstr "Esta propiedad ya tiene una oferta aceptada."
+
+#. module: estate
+#. odoo-python
+#: code:addons/estate/models/estate_property_offer.py:0
+msgid "You cannot create an offer for a cancelled property."
+msgstr "No se puede crear una oferta en una propiedad cancelada."
+
+#. module: estate
+#. odoo-python
+#: code:addons/estate/models/estate_property_offer.py:0
 msgid "You cannot create an offer for a sold property."
 msgstr "No se puede crear una oferta en una propiedad vendida."
 

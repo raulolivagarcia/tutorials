@@ -48,9 +48,15 @@ class EstatePropertyOffer(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
+            if not vals.get("property_id"):
+                raise UserError(_("Create the offer from the property it belongs to."))
             estate = self.env["estate.property"].browse(vals["property_id"])
             if estate.state == "sold":
                 raise UserError(_("You cannot create an offer for a sold property."))
+            if estate.state == "cancelled":
+                raise UserError(_("You cannot create an offer for a cancelled property."))
+            if estate.state == "offer_accepted":
+                raise UserError(_("This property already has an accepted offer."))
             if vals.get("price", 0) < estate.best_price:
                 raise UserError(_("The offer must be at least %s.", estate.best_price))
             estate.state = "offer_received"

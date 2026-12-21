@@ -3,7 +3,7 @@
     'author': 'Raul Oliva García',
     'license': 'LGPL-3',
     'category': 'Real Estate/Brokerage',
-    'depends': ['base'],
+    'depends': ['base', 'mail'],
     'data': [
         'security/security.xml',
         'security/ir.access.csv',
@@ -18,5 +18,10 @@
     'demo': [
         'demo/estate_property_demo.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            'estate/static/src/**/*',
+        ],
+    },
     'application': True,
 }

@@ -63,6 +63,7 @@
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <widget name="web_ribbon" title="Sold" bg_color="text-bg-primary" invisible="not active or state != 'sold'"/>
                     <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-danger" invisible="not active or state != 'cancelled'"/>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
                     <div class="oe_title">
                         <label for="name"/>
                         <h1>
@@ -125,6 +126,7 @@
                         </page>
                     </notebook>
                 </sheet>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -169,14 +171,16 @@
         <field name="name">estate.property.kanban</field>
         <field name="model">estate.property</field>
         <field name="arch" type="xml">
-            <kanban default_group_by="property_type_id" records_draggable="0" sample="1">
+            <kanban class="o_estate_property_kanban" default_group_by="property_type_id" records_draggable="0" sample="1">
                 <field name="currency_id"/>
                 <field name="state"/>
+                <field name="image_128"/>
                 <progressbar field="state"
                              colors='{"new": "info", "offer_received": "warning", "offer_accepted": "success", "sold": "primary", "cancelled": "300"}'
                              sum_field="expected_price"/>
                 <templates>
                     <t t-name="card">
+                        <field t-if="record.image_128.raw_value" name="image_512" widget="image" class="mb-2" options="{'img_class': 'w-100 object-fit-cover rounded', 'size': [0, 140]}"/>
                         <div class="d-flex justify-content-between align-items-start gap-2">
                             <field name="name" class="fw-bold fs-5"/>
                             <field name="state" widget="badge"
