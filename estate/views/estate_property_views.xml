@@ -19,9 +19,7 @@
         <field name="model">estate.property</field>
         <field name="arch" type="xml">
             <list string="Properties"
-                  decoration-success="state in ('offer_received', 'offer_accepted')"
                   decoration-bf="state == 'offer_accepted'"
-                  decoration-muted="state == 'sold'"
                   sample="1">
                 <field name="currency_id" column_invisible="True"/>
                 <field name="name"/>
@@ -38,7 +36,7 @@
                        decoration-info="state == 'new'"
                        decoration-warning="state == 'offer_received'"
                        decoration-success="state == 'offer_accepted'"
-                       decoration-muted="state == 'sold'"
+                       decoration-primary="state == 'sold'"
                        decoration-danger="state == 'cancelled'"/>
             </list>
         </field>
@@ -57,8 +55,8 @@
                 <sheet>
                     <field name="currency_id" invisible="1"/>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
-                    <widget name="web_ribbon" title="Sold" bg_color="text-bg-success" invisible="not active or state != 'sold'"/>
-                    <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-secondary" invisible="not active or state != 'cancelled'"/>
+                    <widget name="web_ribbon" title="Sold" bg_color="text-bg-primary" invisible="not active or state != 'sold'"/>
+                    <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-danger" invisible="not active or state != 'cancelled'"/>
                     <div class="oe_title">
                         <label for="name"/>
                         <h1>
@@ -176,7 +174,7 @@
                                    decoration-info="state == 'new'"
                                    decoration-warning="state == 'offer_received'"
                                    decoration-success="state == 'offer_accepted'"
-                                   decoration-muted="state == 'sold'"
+                                   decoration-primary="state == 'sold'"
                                    decoration-danger="state == 'cancelled'"/>
                         </div>
                         <field name="property_type_id" widget="badge" class="mb-1"/>
