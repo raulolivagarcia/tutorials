@@ -79,10 +79,13 @@ class EstatePropertyOffer(models.Model):
             other_offers = offer.property_id.offer_ids - offer
             if "accepted" in other_offers.mapped("status"):
                 raise UserError(_("Another offer has already been accepted."))
+            if offer.date_deadline < fields.Date.context_today(offer):
+                raise UserError(_("This offer has expired."))
             offer.status = "accepted"
             offer.property_id.buyer_id = offer.partner_id
             offer.property_id.selling_price = offer.price
             offer.property_id.state = "offer_accepted"
+            offer.property_id.message_post(body=_("Offer accepted: %s", offer.partner_id.name))
         return True
 
     def action_refuse(self):

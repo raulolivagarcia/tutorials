@@ -15,6 +15,7 @@
                   decoration-danger="status == 'refused'"
                   decoration-success="status == 'accepted'">
                 <field name="currency_id" column_invisible="True"/>
+                <field name="property_id" optional="hide"/>
                 <field name="price" widget="monetary"/>
                 <field name="partner_id"/>
                 <field name="validity"/>

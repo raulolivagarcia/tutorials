@@ -75,6 +75,7 @@ msgstr "Disponible"
 
 #. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property__date_availability
+#: model_terms:ir.ui.view,arch_db:estate.report_property_sheet
 msgid "Available From"
 msgstr "Disponible desde"
 
@@ -158,6 +159,7 @@ msgstr "Moneda"
 
 #. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property_offer__date_deadline
+#: model_terms:ir.ui.view,arch_db:estate.property_offers_table
 msgid "Deadline"
 msgstr "Fecha límite"
 
@@ -199,6 +201,8 @@ msgstr "Precio esperado"
 
 #. module: estate
 #: model_terms:ir.ui.view,arch_db:estate.estate_property_view_kanban
+#: model_terms:ir.ui.view,arch_db:estate.report_property_offers
+#: model_terms:ir.ui.view,arch_db:estate.report_user_properties
 msgid "Expected Price:"
 msgstr "Precio esperado:"
 
@@ -350,6 +354,7 @@ msgstr "Otra información"
 
 #. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property_offer__partner_id
+#: model_terms:ir.ui.view,arch_db:estate.property_offers_table
 msgid "Partner"
 msgstr "Contacto"
 
@@ -362,6 +367,7 @@ msgstr "Código postal"
 
 #. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property_offer__price
+#: model_terms:ir.ui.view,arch_db:estate.property_offers_table
 msgid "Price"
 msgstr "Precio"
 
@@ -383,6 +389,7 @@ msgstr "Propiedad"
 
 #. module: estate
 #: model:ir.actions.act_window,name:estate.estate_property_offer_action
+#: model:ir.actions.report,name:estate.action_report_property_offers
 msgid "Property Offers"
 msgstr "Ofertas"
 
@@ -418,6 +425,7 @@ msgstr "Inmobiliaria"
 #. module: estate
 #: model:ir.model.fields,field_description:estate.field_res_users__property_ids
 #: model_terms:ir.ui.view,arch_db:estate.res_users_view_form
+#: model:ir.actions.report,name:estate.action_report_user_properties
 msgid "Real Estate Properties"
 msgstr "Propiedades"
 
@@ -521,6 +529,7 @@ msgstr "Estado"
 
 #. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property_offer__status
+#: model_terms:ir.ui.view,arch_db:estate.property_offers_table
 msgid "Status"
 msgstr "Estado"
 
@@ -593,6 +602,7 @@ msgstr "Usuario"
 
 #. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property_offer__validity
+#: model_terms:ir.ui.view,arch_db:estate.property_offers_table
 msgid "Validity (days)"
 msgstr "Validez (días)"
 
@@ -686,3 +696,46 @@ msgstr "Sí"
 #: model:ir.actions.report,name:estate.action_report_property_sheet
 msgid "Property Sheet"
 msgstr "Ficha de la propiedad"
+
+#. module: estate
+#: model_terms:ir.ui.view,arch_db:estate.report_property_offers
+#: model_terms:ir.ui.view,arch_db:estate.report_user_properties
+msgid "Status:"
+msgstr "Estado:"
+
+#. module: estate
+#: model_terms:ir.ui.view,arch_db:estate.property_offers_table
+msgid "There are no offers yet."
+msgstr "Todavía no hay ofertas."
+
+#. module: estate
+#: model:ir.actions.report,print_report_name:estate.action_report_property_offers
+msgid "'Offers - %s' % object.name"
+msgstr "'Ofertas - %s' % object.name"
+
+#. module: estate
+#. odoo-python
+#: code:addons/estate/models/estate_property_offer.py:0
+msgid "This offer has expired."
+msgstr "Esta oferta ha caducado."
+
+#. module: estate
+#. odoo-python
+#: code:addons/estate/models/estate_property_offer.py:0
+msgid "Offer accepted: %s"
+msgstr "Oferta aceptada: %s"
+
+#. module: estate
+#: model_terms:ir.ui.view,arch_db:estate.report_user_properties
+msgid "Salesman:"
+msgstr "Comercial:"
+
+#. module: estate
+#: model_terms:ir.ui.view,arch_db:estate.report_user_properties
+msgid "There are no available properties."
+msgstr "No hay propiedades disponibles."
+
+#. module: estate
+#: model:ir.actions.report,print_report_name:estate.action_report_user_properties
+msgid "'Properties - %s' % object.name"
+msgstr "'Propiedades - %s' % object.name"

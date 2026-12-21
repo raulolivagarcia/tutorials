@@ -17,12 +17,71 @@
                                 <tr><td>Bedrooms</td><td><span t-field="property.bedrooms"/></td></tr>
                                 <tr t-if="property.living_area"><td>Living Area</td><td><span t-field="property.living_area"/> m²</td></tr>
                                 <tr t-if="property.garden"><td>Garden</td><td><span t-field="property.garden_area"/> m²</td></tr>
+                                <tr t-if="property.date_availability"><td>Available From</td><td><span t-field="property.date_availability"/></td></tr>
                                 <tr><td>Garage</td><td><t t-if="property.garage">Yes</t><t t-else="">No</t></td></tr>
                                 <tr><td>Elevator</td><td><t t-if="property.elevator">Yes</t><t t-else="">No</t></td></tr>
                             </tbody>
                         </table>
                         <p t-field="property.description"/>
                         <p>Contact: <span t-field="property.salesperson_id"/></p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="property_offers_table">
+        <table t-if="property.offer_ids" class="table">
+            <thead>
+                <tr>
+                    <th>Price</th>
+                    <th>Partner</th>
+                    <th>Validity (days)</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr t-foreach="property.offer_ids" t-as="offer">
+                    <td><span t-field="offer.price" t-options="{'widget': 'monetary', 'display_currency': offer.currency_id}"/></td>
+                    <td><span t-field="offer.partner_id"/></td>
+                    <td><span t-field="offer.validity"/></td>
+                    <td><span t-field="offer.date_deadline"/></td>
+                    <td><span t-field="offer.status"/></td>
+                </tr>
+            </tbody>
+        </table>
+        <p t-else="">There are no offers yet.</p>
+    </template>
+
+    <template id="report_property_offers">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="property">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 t-field="property.name"/>
+                        <p>Expected Price: <span t-field="property.expected_price" t-options="{'widget': 'monetary', 'display_currency': property.currency_id}"/></p>
+                        <p>Status: <span t-field="property.state"/></p>
+                        <t t-call="estate.property_offers_table"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_user_properties">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="agent">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Salesman: <span t-field="agent.name"/></h2>
+                        <t t-foreach="agent.property_ids" t-as="property">
+                            <h4 class="mt-4" t-field="property.name"/>
+                            <p>Expected Price: <span t-field="property.expected_price" t-options="{'widget': 'monetary', 'display_currency': property.currency_id}"/></p>
+                            <p>Status: <span t-field="property.state"/></p>
+                            <t t-call="estate.property_offers_table"/>
+                        </t>
+                        <p t-if="not agent.property_ids">There are no available properties.</p>
                     </div>
                 </t>
             </t>

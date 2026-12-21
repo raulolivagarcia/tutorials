@@ -1,4 +1,4 @@
-from odoo import Command, models
+from odoo import _, Command, models
 
 
 class EstateProperty(models.Model):
@@ -16,12 +16,12 @@ class EstateProperty(models.Model):
                             {
                                 "name": record.name,
                                 "quantity": 1,
-                                "price_unit": record.selling_price * 0.06,
+                                "price_unit": record.selling_price * record.company_id.estate_commission / 100,
                             }
                         ),
                         Command.create(
                             {
-                                "name": "Administrative fees",
+                                "name": _("Administrative fees"),
                                 "quantity": 1,
                                 "price_unit": 100.0,
                             }

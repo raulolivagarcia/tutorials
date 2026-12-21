@@ -14,3 +14,19 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:estate_account.account_move_view_form
 msgid "Download PDF"
 msgstr "Descargar PDF"
+
+#. module: estate_account
+#. odoo-python
+#: code:addons/estate_account/models/estate_property.py:0
+msgid "Administrative fees"
+msgstr "Gastos administrativos"
+
+#. module: estate_account
+#: model:ir.model.fields,field_description:estate_account.field_res_company__estate_commission
+msgid "Real Estate Commission (%)"
+msgstr "Comisión inmobiliaria (%)"
+
+#. module: estate_account
+#: model_terms:ir.ui.view,arch_db:estate_account.report_property_offers
+msgid "The invoice has already been created."
+msgstr "La factura ya está creada."

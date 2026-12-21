@@ -38,6 +38,14 @@ class EstateTestCase(TransactionCase):
                 {"partner_id": self.buyer.id, "property_id": self.property.id, "price": 200000}
             )
 
+    def test_cannot_accept_expired_offer(self):
+        """No se puede aceptar una oferta caducada."""
+        offer = self.env["estate.property.offer"].create(
+            {"partner_id": self.buyer.id, "property_id": self.property.id, "price": 95000, "validity": -1}
+        )
+        with self.assertRaises(UserError):
+            offer.action_accept()
+
     def test_garden_reset(self):
         """Al desmarcar el jardín, se borran el área y la orientación."""
         with Form(self.env["estate.property"]) as form:
