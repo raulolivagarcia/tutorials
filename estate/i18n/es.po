@@ -121,6 +121,12 @@ msgid "Cancelled properties cannot be sold."
 msgstr "No se puede vender una propiedad cancelada."
 
 #. module: estate
+#. odoo-python
+#: code:addons/estate/models/estate_property.py:0
+msgid "This property has already been sold."
+msgstr "Esta propiedad ya está vendida."
+
+#. module: estate
 #: model:ir.model.fields,field_description:estate.field_estate_property_tag__color
 msgid "Color"
 msgstr "Color"

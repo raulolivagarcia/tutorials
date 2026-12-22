@@ -37,6 +37,12 @@ class EstateTestCase(TransactionCase):
             self.env["estate.property.offer"].create(
                 {"partner_id": self.buyer.id, "property_id": self.property.id, "price": 200000}
             )
+   
+    def test_cannot_sell_twice(self):
+        """No se puede vender dos veces un inmueble ya vendido."""
+        self._sell()
+        with self.assertRaises(UserError):
+            self.property.action_sold()
 
     def test_cannot_accept_expired_offer(self):
         """No se puede aceptar una oferta caducada."""
