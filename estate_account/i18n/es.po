@@ -16,6 +16,16 @@ msgid "Download PDF"
 msgstr "Descargar PDF"
 
 #. module: estate_account
+#: model_terms:ir.ui.view,arch_db:estate_account.account_move_view_form
+msgid "Register Payment"
+msgstr "Registrar pago"
+
+#. module: estate_account
+#: model_terms:ir.ui.view,arch_db:estate_account.account_move_view_form
+msgid "Print"
+msgstr "Imprimir"
+
+#. module: estate_account
 #. odoo-python
 #: code:addons/estate_account/models/estate_property.py:0
 msgid "Administrative fees"

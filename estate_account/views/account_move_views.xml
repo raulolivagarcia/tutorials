@@ -11,6 +11,16 @@
             <xpath expr="(//button[@name='action_print_pdf'])[2]" position="attributes">
                 <attribute name="string">Download PDF</attribute>
             </xpath>
+            <xpath expr="(//button[@name='action_print_pdf'])[2]" position="after">
+                <button name="action_open_pdf" type="object" string="Print"
+                        invisible="state != 'posted' or move_type not in ('out_invoice', 'out_refund', 'out_receipt')"/>
+            </xpath>
+            <xpath expr="//button[@id='account_invoice_payment_btn']" position="attributes">
+                <attribute name="string">Register Payment</attribute>
+            </xpath>
+            <xpath expr="//button[@id='account_invoice_payment_secondary_btn']" position="attributes">
+                <attribute name="string">Register Payment</attribute>
+            </xpath>
         </field>
     </record>
 </odoo>

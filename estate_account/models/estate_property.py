@@ -11,6 +11,7 @@ class EstateProperty(models.Model):
                 {
                     "partner_id": record.buyer_id.id,
                     "move_type": "out_invoice",
+                    "company_id": record.company_id.id,
                     "invoice_line_ids": [
                         Command.create(
                             {
