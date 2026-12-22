@@ -184,7 +184,7 @@
                              sum_field="expected_price"/>
                 <templates>
                     <t t-name="card">
-                        <field t-if="record.image_128.raw_value" name="image_512" widget="image" class="mb-2" options="{'img_class': 'w-100 object-fit-cover rounded', 'size': [0, 140]}"/>
+                        <field t-if="record.image_128.raw_value" name="image_512" widget="image" class="mb-2" options="{'img_class': 'w-100 object-fit-cover rounded o_estate_photo'}"/>
                         <div class="d-flex justify-content-between align-items-start gap-2">
                             <field name="name" class="fw-bold fs-5"/>
                             <field name="state" widget="badge"

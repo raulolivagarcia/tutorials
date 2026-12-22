@@ -1,3 +1,10 @@
+// Foto de la tarjeta: siempre con forma de foto (3 de ancho por 2 de alto),
+// así se ve la casa entera y todas las tarjetas miden lo mismo.
+.o_estate_property_kanban .o_estate_photo {
+    aspect-ratio: 3 / 2;
+    height: auto;
+}
+
 .o_estate_property_kanban .o_kanban_renderer.o_kanban_grouped .o_kanban_group .o_kanban_record {
     margin-bottom: 8px;
     border-radius: 6px;
